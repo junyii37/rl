@@ -1,5 +1,6 @@
 from copy import deepcopy
 
+from cs336_alignment.model_paths import qwen_math_path
 from vllm import LLM, SamplingParams
 from typing import Callable, List
 import json
@@ -69,7 +70,7 @@ def math_baseline():
 
     # generate
     llm = LLM(
-        model="/home/junyii37/.cache/huggingface/hub/models--Qwen--Qwen2.5-Math-1.5B/snapshots/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+        model=qwen_math_path(),
         gpu_memory_utilization=0.6,
     )
     sampling_params = SamplingParams(
@@ -197,7 +198,7 @@ def sft_experiment(batch_size, gradient_accumulation_steps, normalize_constant, 
 
     num_batch = ceil(7473 / batch_size)
     device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
-    model_path = "/home/junyii37/.cache/huggingface/hub/models--Qwen--Qwen2.5-Math-1.5B/snapshots/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2"
+    model_path = qwen_math_path()
 
     model = AutoModelForCausalLM.from_pretrained(
         model_path,
@@ -208,7 +209,7 @@ def sft_experiment(batch_size, gradient_accumulation_steps, normalize_constant, 
     optimizer = AdamW(model.parameters(), lr=lr)
 
     llm = LLM(
-        model="/home/junyii37/.cache/huggingface/hub/models--Qwen--Qwen2.5-Math-1.5B/snapshots/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+        model=model_path,
         gpu_memory_utilization=0.6,
     )
     sampling_params = SamplingParams(
@@ -328,7 +329,7 @@ def grpo_train_loop(
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
-    model_path = "/home/junyii37/.cache/huggingface/hub/models--Qwen--Qwen2.5-Math-1.5B/snapshots/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2"
+    model_path = qwen_math_path()
     model = AutoModelForCausalLM.from_pretrained(
         model_path,
         torch_dtype=torch.float16,

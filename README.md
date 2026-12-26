@@ -18,7 +18,10 @@ uv sync --no-install-package flash-attn
 uv sync
 ```
 
-2. Run unit tests:
+2. For the math experiments and model fixtures, set `QWEN_MATH_MODEL_PATH` to a local Qwen2.5-Math-1.5B directory if needed.
+   By default, both use the pinned snapshot in the Hugging Face Hub cache.
+
+3. Run unit tests:
 
 ``` sh
 uv run pytest
