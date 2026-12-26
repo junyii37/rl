@@ -10,6 +10,8 @@ import torch
 from torch import Tensor
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from cs336_alignment.model_paths import qwen_math_path
+
 
 def pytest_addoption(parser):
     parser.addoption("--snapshot-exact", action="store_true", help="Use exact matching standards for snapshot matching")
@@ -210,8 +212,7 @@ def output_strs():
 
 @pytest.fixture
 def model_id():
-    # return "/data/a5-alignment/models/Qwen2.5-Math-1.5B"
-    return "/home/junyi/.cache/huggingface/hub/models--Qwen--Qwen2.5-Math-1.5B/snapshots/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2"
+    return qwen_math_path()
 
 
 @pytest.fixture
